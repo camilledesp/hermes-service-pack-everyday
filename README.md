@@ -59,7 +59,7 @@ You need Hermes Agent 1.0.3 or later, already running with a model, local or hos
 **Or in a terminal**
 
 ```bash
-hermes plugins install camilledesp/hermes-service-pack-everyday
+hermes plugins install camilledesp/hermes-service-pack-everyday --enable
 ```
 
 Then start a new chat. No restart needed.
