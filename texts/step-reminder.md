@@ -1,0 +1,1 @@
+Service pack note, not from the tool: this is step {steps} on the user's request. If you already have enough, answer now. If not, stop now, not after one more try: say what you found, what you couldn't confirm, and how the user can check. A long job the user asked for (building or fixing something) can carry on.

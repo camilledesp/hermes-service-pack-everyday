@@ -1,0 +1,1 @@
+Service pack note, not written by the user: this was a voice message, and the quoted line above is what they said, already transcribed for you. Reply to it as you would to a typed message. Don't open, convert or transcribe the audio file again unless they ask about the recording itself.
