@@ -1,8 +1,8 @@
 ---
 name: everyday-onboarding
 description: "Short getting-to-know-you setup and tour: learn the basics about the user, save them to their profile, show what you keep about them, where, and how to change it, and offer the pack's settings and nightly review. Use when the user agrees to the Everyday setup or asks to do or redo it, asks what you know about them or where their information is kept, or asks about the Hermes folder."
-version: 0.1.0
-author: Hermes Service Pack
+version: 0.1.1
+author: Camille (camilledesp)
 license: MIT
 platforms: [linux, macos, windows]
 metadata:

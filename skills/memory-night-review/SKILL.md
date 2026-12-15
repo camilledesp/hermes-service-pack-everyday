@@ -1,8 +1,8 @@
 ---
 name: memory-night-review
 description: "Nightly tidy-up of your memory notes from the day's chats. Used by the Memory night review routine."
-version: 0.1.0
-author: Hermes Service Pack
+version: 0.1.1
+author: Camille (camilledesp)
 license: MIT
 platforms: [linux, macos, windows]
 metadata:

@@ -23,7 +23,7 @@
 
 **Tidying long chats.** A chat that stays open for days keeps growing, and old answers get repeated as if they were still true. After an hour of quiet, Hermes summarizes the older part. Nothing is lost: the whole chat stays searchable.
 
-**Reading web pages.** When nothing is chosen, Hermes picks a web service by itself, and its pick can depend on other logins (a hosted model's search that doesn't work when another model answers). Firecrawl's free mode needs no account or key and reads pages in seconds. It has rate limits; a free Firecrawl key raises them, if you ever want one. If you already have a key for a web service, Hermes uses it and the setup leaves this alone.
+**Reading web pages.** When nothing is chosen, Hermes picks a web service by itself, and its pick can depend on other logins (a hosted model's search that doesn't work when another model answers). Firecrawl's free mode needs no account or key and reads pages in seconds. It has rate limits; a free Firecrawl key raises them, if you ever want one. If you already have a key for a web service, Hermes uses it and the setup leaves this alone. The setup asks Hermes whether such a key exists, through Hermes's own secret lookup for your assistant; it never opens your `.env` file or sees where your keys are kept, and if Hermes can't tell, the setting stays as it is.
 
 **Room for your profile.** Your profile holds what Hermes knows about you, read at the start of every chat (Hermes calls it the user profile; the file is `memories/USER.md`). 1,375 characters is a few lines; 2,500 leaves room for the people in your life, your routine and what to check with you first.
 

@@ -118,7 +118,7 @@ Writing "ask before you guess" into Hermes's instructions did nothing, on a loca
 
 And it uses principles, never special cases: no trigger words, no "for bike prices, do this". "Check what can change" covers prices, opening hours and train times alike, in any language.
 
-It grew out of daily use, one fix at a time, each tried in real conversations. Before release it was installed from scratch on a brand-new assistant and compared with plain Hermes; the issues that test found were fixed first. 47 automated tests load it the way Hermes does. The full story, including the ideas that didn't work, is in [CHANGELOG.md](CHANGELOG.md).
+It grew out of daily use, one fix at a time, each tried in real conversations. Before release it was installed from scratch on a brand-new assistant and compared with plain Hermes; the issues that test found were fixed first. 49 automated tests load it the way Hermes does. The full story, including the ideas that didn't work, is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Feedback
 

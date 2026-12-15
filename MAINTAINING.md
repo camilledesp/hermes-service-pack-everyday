@@ -70,7 +70,7 @@ Run them after every Hermes update, before telling anyone the pack still works.
 | `tools.cronjob_tools.cronjob` | creating, updating and removing the routine, with the same checks Hermes makes when asked to set one up |
 | `cron.jobs.list_jobs`, `cron.jobs.update_job` | reading the stored routine, and putting it back exactly as it was on undo |
 
-Everything else uses public surfaces: `hermes_cli.config` (reading settings), `hermes_constants` (Hermes's home and the real user home), the `ctx` plugin API, and the hook payloads.
+Everything else uses public surfaces: `hermes_cli.config` (reading settings), `hermes_constants` (Hermes's home and the real user home), `agent.secret_scope.get_secret` (whether a web service key exists, for the active assistant), the `ctx` plugin API, and the hook payloads. The pack never opens `.env`, `auth.json` or any other credential store, and never reads credentials from the process environment itself (catalog rule 11); a test checks that `.env` is never opened.
 
 If a Hermes update moves one of these, `/everyday setup` and `/everyday undo` stop with a plain error message and change nothing after that point; everything else (notes, guidance, skills, the "on it" text) keeps working. The tests show which one moved. The long-term fix is to ask Hermes for a public seam (a `ctx` method for "apply these settings with the user's consent").
 
@@ -89,7 +89,7 @@ Hermes can skip a plugin whose `requires_hermes` doesn't match the running versi
 1. Run the tests.
 2. Raise `version` in `plugin.yaml` (and in the two `SKILL.md` files if they changed).
 3. Add the version to the top of `CHANGELOG.md`.
-4. Commit, tag (`v0.1.0`), push.
+4. Commit, tag (`v0.1.1` and so on), push.
 5. People who installed it get it with `hermes plugins update service-pack-everyday` (Hermes also checks for updates once a day). If the scripts changed, `/everyday status` says the night review needs updating, and `/everyday setup` refreshes them.
 
 If the pack is listed in the Hermes plugin catalog, a new version reaches people only after a pull request to `NousResearch/hermes-agent` that moves the entry's `sha` (and `version`) to the new commit; it's reviewed like the first one.

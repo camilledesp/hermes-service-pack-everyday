@@ -2,6 +2,13 @@
 
 Every change to the Everyday Service Pack, newest first, with the reason for it. Texts in `texts/` apply from the next conversation (`/new`); changes to the code apply after Hermes restarts.
 
+## 0.1.1 (December 15, 2026): keys stay with Hermes
+
+Changes asked for in the review for the Hermes plugin catalog.
+
+- **The setup no longer opens Hermes's `.env` file.** To decide whether to suggest Firecrawl, the setup checks whether you already have a key for a web service. It used to look for that key in the process environment and by reading Hermes's `.env` file itself. It only checked whether a key was there, and nothing was kept, shown or sent, but a plugin has no business opening the file where all your keys live. It now asks Hermes, through Hermes's own profile-scoped secret lookup, and only learns whether the key exists. If Hermes can't tell for this assistant, the web setting stays as it is. A new test fails if the pack ever opens `.env`.
+- **The author is named.** `plugin.yaml`, the skills and the license now name the person who maintains the pack, Camille (camilledesp), instead of "Hermes Service Pack", so it's clear this is a community plugin, not part of Hermes.
+
 ## 0.1.0 (December 2026): first packaged version
 
 Everything the pack did on its first setup, gathered into one Hermes plugin that anyone can install.

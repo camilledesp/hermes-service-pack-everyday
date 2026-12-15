@@ -94,9 +94,60 @@ class Setup(TempHomes):
         self.assertEqual(config["memory"]["user_char_limit"], 4000)
 
     def test_a_web_service_key_is_respected(self):
-        (self.hermes_home / ".env").write_text("TAVILY_API_KEY=not-a-real-key\n")
-        plan = self.setup.make_plan()
+        # The key reaches the pack only through Hermes's profile-scoped secret lookup.
+        from agent.secret_scope import reset_secret_scope, set_secret_scope
+        token = set_secret_scope({"TAVILY_API_KEY": "not-a-real-key"})
+        try:
+            plan = self.setup.make_plan()
+        finally:
+            reset_secret_scope(token)
         self.assertNotIn("web.backend", {setting.key for setting, _b, _n in plan.changes})
+        self.assertIn("TAVILY_API_KEY", "\n".join(why for _setting, why in plan.kept))
+
+    def test_the_env_file_is_never_opened(self):
+        # Credentials come through Hermes, never from files: the pack must not read .env itself,
+        # even when a key sits there that Hermes hasn't loaded.
+        import builtins
+        import io
+        import pathlib
+        from unittest import mock
+        (self.hermes_home / ".env").write_text("TAVILY_API_KEY=not-a-real-key\n")
+        touched = []
+        real_open, real_io_open = builtins.open, io.open
+        real_path_open = pathlib.Path.open
+
+        def watch(opener):
+            def opened(file, *args, **kwargs):
+                if pathlib.Path(str(file)).name == ".env":
+                    touched.append(str(file))
+                return opener(file, *args, **kwargs)
+            return opened
+
+        def watch_path(path, *args, **kwargs):
+            if path.name == ".env":
+                touched.append(str(path))
+            return real_path_open(path, *args, **kwargs)
+
+        with mock.patch.object(builtins, "open", watch(real_open)), \
+                mock.patch.object(io, "open", watch(real_io_open)), \
+                mock.patch.object(pathlib.Path, "open", watch_path):
+            plan = self.setup.make_plan()
+        self.assertEqual(touched, [])
+        self.assertIn("web.backend", {setting.key for setting, _b, _n in plan.changes})
+
+    def test_web_service_left_alone_when_hermes_cannot_say(self):
+        # Several assistants served from one process and no profile scope active: Hermes refuses
+        # to answer rather than guess, and the setup leaves the web service as it is.
+        from unittest import mock
+        import agent.secret_scope as secret_scope
+
+        def refuse(name, default=None):
+            raise secret_scope.UnscopedSecretError(name, "no profile scope")
+
+        with mock.patch.object(secret_scope, "get_secret", refuse):
+            plan = self.setup.make_plan()
+        self.assertNotIn("web.backend", {setting.key for setting, _b, _n in plan.changes})
+        self.assertIn("couldn't tell", "\n".join(why for _setting, why in plan.kept))
 
     def test_long_hermes_notes_keep_their_room(self):
         memories = self.hermes_home / "memories"

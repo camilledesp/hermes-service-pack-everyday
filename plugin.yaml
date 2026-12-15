@@ -1,7 +1,7 @@
 name: service-pack-everyday
-version: "0.1.0"
+version: "0.1.1"
 description: "Everyday Service Pack: makes Hermes dependable for everyday questions. It checks before it states, asks the two or three things that matter, knows when to stop, understands voice messages, says it's on it when an answer takes a while, and keeps a short, accurate profile of you, updated every night. Optional setup (explained first, undoable) adjusts a few Hermes settings."
-author: "Hermes Service Pack"
+author: "Camille (camilledesp)"
 license: MIT
 provides_hooks:
   - pre_llm_call

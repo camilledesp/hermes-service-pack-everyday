@@ -1,4 +1,4 @@
-"""Hermes Service Pack: Everyday.
+"""Everyday Service Pack, a community plugin for Hermes Agent.
 
 Makes a Hermes assistant dependable for everyday questions: it checks before it states, asks the
 few things that matter, knows when to stop, understands voice messages, says it's on it when an

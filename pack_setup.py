@@ -78,25 +78,29 @@ def _config_write(updates: dict[str, Any]) -> None:
 
 # ── Settings ──────────────────────────────────────────────────────────────────
 
-# Keys for web services Hermes picks by itself when one is present (names only; values are never read).
+# Keys for web services Hermes picks by itself when one is present.
 _WEB_KEY_NAMES = (
     "TAVILY_API_KEY", "PERPLEXITY_API_KEY", "EXA_API_KEY", "PARALLEL_API_KEY", "KEENABLE_API_KEY",
     "FIRECRAWL_API_KEY", "FIRECRAWL_API_URL", "SEARXNG_URL", "BRAVE_SEARCH_API_KEY",
 )
 
 
-def _has_env(name: str) -> bool:
-    """Whether a key is set, in the environment or in Hermes's .env file. Only presence is checked."""
-    if os.environ.get(name, "").strip():
-        return True
+def _has_secret(name: str) -> bool | None:
+    """Whether Hermes has a value for this key for the active assistant, asked through Hermes's own
+    profile-scoped secret lookup (``agent.secret_scope.get_secret``). Only presence is checked: the
+    value is never kept, shown, logged or sent. The pack never opens ``.env`` or any other credential
+    store, and never reads the process environment itself.
+
+    None when Hermes can't answer for this assistant here (no profile scope is active while Hermes
+    serves several assistants from one process): the caller then leaves the setting alone."""
     try:
-        for line in (paths.hermes_home() / ".env").read_text(encoding="utf-8").splitlines():
-            key, sep, value = line.partition("=")
-            if sep and key.strip().removeprefix("export ").strip() == name and value.strip().strip('"\''):
-                return True
-    except OSError:
-        pass
-    return False
+        from agent.secret_scope import UnscopedSecretError, get_secret
+    except ImportError:
+        return None
+    try:
+        return bool((get_secret(name) or "").strip())
+    except UnscopedSecretError:
+        return None
 
 
 def _memory_notes_length() -> int:
@@ -136,9 +140,14 @@ def _web_reader(cfg: dict, raw: dict) -> tuple[Any, str]:
             return _UNSET, f"you already chose a web service (web.{key}: {_get(raw, f'web.{key}')})"
     if _get(raw, "web.use_gateway"):
         return _UNSET, "you use a managed web service (web.use_gateway)"
-    keyed = next((name for name in _WEB_KEY_NAMES if _has_env(name)), None)
-    if keyed:
-        return _UNSET, f"you have a key for a web service ({keyed}), and Hermes uses it"
+    unknown = False
+    for name in _WEB_KEY_NAMES:
+        found = _has_secret(name)
+        if found:
+            return _UNSET, f"you have a key for a web service ({name}), and Hermes uses it"
+        unknown = unknown or found is None
+    if unknown:
+        return _UNSET, "Hermes couldn't tell here whether you have a key for a web service, so it stays as it is"
     return "firecrawl", ""
 
 
