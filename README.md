@@ -4,7 +4,9 @@
 
 **Turn Hermes into the personal assistant you'll want to text all day.**
 
-Prices in your currency. Opening hours it actually checked. Voice notes answered like texts. A profile of you that you can read, word for word. One free plugin, for the Hermes you already run.
+It asks the one or two things that matter before it starts digging. It checks opening hours, prices and facts before it tells you. It knows when to stop, and says what it couldn't confirm. And when it says "done", it's done.
+
+One free plugin, for the Hermes you already run.
 
 Pair it with a local model and you get an everyday assistant with no monthly bill, whose chats never leave your home. No account, nothing hidden, and every change can be undone.
 
